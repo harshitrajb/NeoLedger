@@ -1,2 +1,25 @@
+# Python
 .venv/
+
+# macOS
 .DS_Store
+
+# Logs
+logs/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Airflow virtual environment
+.airflow_venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
