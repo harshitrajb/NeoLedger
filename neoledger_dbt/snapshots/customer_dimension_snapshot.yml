@@ -1,0 +1,12 @@
+snapshots:
+  - name: customer_dimension_snapshot
+    relation: ref('dim_customer')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols:
+        - country
+        - signup_date
+        - account_type
+        - account_status

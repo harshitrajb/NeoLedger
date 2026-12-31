@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_customer_summary
+    description: "Staging model for customer transaction summaries"
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        data_tests:
+          - not_null
+
+      - name: currency
+        data_tests:
+          - not_null
+
+      - name: transaction_count
+        data_tests:
+          - not_null

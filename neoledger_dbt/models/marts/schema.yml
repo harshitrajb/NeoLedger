@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_currency
+    columns:
+      - name: currency
+        data_tests:
+          - not_null
+          - unique
+  - name: fact_customer_currency
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: currency
+        data_tests:
+          - not_null
+      - name: transaction_count
+        data_tests:
+          - not_null
+      - name: total_transaction_amount
+        data_tests:
+          - not_null
