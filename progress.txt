@@ -1,30 +1,38 @@
-Project: NeoLedger — Banking Analytics ETL
+# NeoLedger — Banking Analytics ETL
 
-Current Phase:
-Phase 6 completed.
-Phase 7 — Azure and Terraform in progress.
+## CURRENT STATUS
 
-COMPLETED
+Phase 0–6: Completed.
 
-Phase 0 — Setup
+Phase 7 — Azure and Terraform: In progress.
+
+Phase 8 — Data Warehouse and dbt: Partially completed.
+
+Phase 9 — CI/CD and Documentation: Partially completed.
+
+---
+
+## COMPLETED
+
+### Phase 0 — Setup
 - Python 3.12.16 environment.
 - Java 17.
 - Git and GitHub repository.
 - PySpark environment.
 
-Phase 1–2 — Python, SQL and PySpark foundations
+### Phase 1–2 — Python, SQL and PySpark foundations
 - Python synthetic data generation.
 - PySpark DataFrame ETL pipeline.
 - Bronze, Silver and Gold layers.
 - PySpark transformations and aggregations.
 
-Phase 3 — Lakehouse pipeline
+### Phase 3 — Lakehouse pipeline
 - Delta Lake layers.
 - Synthetic customers and transactions.
 - Public ECB exchange-rate data ingestion.
 - Azure Bronze and Silver Delta validation.
 
-Phase 4 — Data quality and reconciliation
+### Phase 4 — Data quality and reconciliation
 - Data quality validation and quarantine.
 - 10 pytest tests passed.
 - Bronze row-count reconciliation.
@@ -39,7 +47,7 @@ Verified reconciliation:
 - All three hash totals — MATCH.
 - Transaction amount total: 2,447,912.38 — MATCH.
 
-Phase 5 — Linux and scripting
+### Phase 5 — Linux and scripting
 - Bash pipeline execution script.
 - Logging and exit codes.
 - File permissions.
@@ -47,7 +55,7 @@ Phase 5 — Linux and scripting
 - cron.
 - grep, awk and sed.
 
-Phase 6 — Docker and Airflow
+### Phase 6 — Docker and Airflow
 - Dockerfile created.
 - Docker image built: neoledger-etl:local.
 - Docker image architecture: linux/arm64.
@@ -60,7 +68,7 @@ Phase 6 — Docker and Airflow
 - DAG import errors checked: none.
 - DAG and task listings verified.
 
-Phase 7 — Azure (partially completed)
+### Phase 7 — Azure (partially completed)
 - Azure for Students subscription.
 - Resource group: rg-neoledger-dev.
 - ADLS Gen2 storage account: neoledgerdl2026.
@@ -75,23 +83,89 @@ Phase 7 — Azure (partially completed)
 - AzureRM provider v5.16.0.
 - Terraform configuration validated successfully.
 
-PENDING
+### Phase 8 — Data Warehouse and dbt (partially completed)
+- dbt Core project created in `neoledger_dbt/`.
+- dbt Databricks adapter configured.
+- Staging and mart models created.
+- Customer dimension model.
+- Currency dimension model.
+- Customer-currency fact model.
+- Customer snapshot configuration.
+- Schema-based and custom SQL tests created.
+- dbt project parsing validated through GitHub Actions.
+
+Note: Live execution against a Databricks warehouse has not yet been established by the documented CI checks.
+
+### Phase 9 — CI/CD and Documentation (partially completed)
+- GitHub Actions workflow configured.
+- Python linting with Ruff.
+- Python tests with pytest.
+- dbt project parsing in CI.
+- Terraform formatting and validation in CI.
+- Latest reported workflow run passed.
+- Root README updated.
+- Architecture documentation updated.
+- ADR-001 updated.
+
+---
+
+## PENDING
+
+### Phase 7 — Azure and Terraform
 - Terraform state protection and import of existing Azure resources.
 - Key Vault setup and access.
 - Remaining Azure security and infrastructure work.
 - Databricks and Unity Catalog.
 - Lineage validation.
 
-REPO STRUCTURE
+### Phase 8 — Data Warehouse and dbt
+- Configure and validate a live Databricks target.
+- Execute dbt models.
+- Execute dbt tests against the target.
+- Verify generated analytical tables.
+
+### Phase 9 — CI/CD and Documentation
+- Review final documentation.
+- Complete remaining architecture decision records only where useful.
+- Final repository review.
+- Verify CI on the final committed state.
+
+### Later phases
+- Hadoop and Hive.
+- Scala and Spark performance tuning.
+- Power BI belongs to the separate GreenGrid project, not NeoLedger.
+
+---
+
+## REPOSITORY STRUCTURE
+
 NeoLedger/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── dags/
 │   └── neoledger_etl_dag.py
 ├── data/
 │   └── raw/
+├── docs/
+│   ├── architecture.md
+│   └── decisions/
+│       └── ADR-001.md
 ├── infra/
 │   └── azure/
+│       ├── main.tf
 │       ├── versions.tf
 │       └── .terraform.lock.hcl
+├── neoledger_dbt/
+│   ├── analyses/
+│   ├── macros/
+│   ├── models/
+│   ├── seeds/
+│   ├── snapshots/
+│   ├── tests/
+│   ├── dbt_project.yml
+│   └── README.md
+├── reports/
 ├── scripts/
 │   └── run_pipeline.sh
 ├── src/
@@ -107,7 +181,10 @@ NeoLedger/
 ├── run_pipeline.sh
 └── progress.txt
 
-TOOL VERSIONS
+---
+
+## TOOL VERSIONS
+
 - Python 3.12.16
 - PySpark 4.1.1
 - Delta Python 4.3.1
@@ -116,9 +193,14 @@ TOOL VERSIONS
 - Terraform 1.17.3
 - AzureRM provider 5.16.0
 - Airflow 3.4.1
+- dbt Core 1.12.8
+- dbt-databricks 1.13.2
 - Docker image: linux/arm64
 
-DECISIONS
+---
+
+## DECISIONS
+
 - Synthetic and public data only.
 - Spark local[2], 2 GB driver memory.
 - Terraform state must remain local and excluded from Git.
@@ -126,8 +208,13 @@ DECISIONS
 - No new paid cloud resources without explicit cost warning.
 - Airflow failure callback currently logs an alert; no external notification service.
 - Keep generated data, logs and reports out of Git.
+- CI validates dbt parsing; it does not prove live warehouse execution.
+- CI validates Terraform configuration; it does not deploy Azure resources.
 
-SKILLS PRACTISED
+---
+
+## SKILLS PRACTISED
+
 - Python
 - PySpark
 - Delta Lake
@@ -138,12 +225,19 @@ SKILLS PRACTISED
 - Azure Data Factory
 - Bash
 - Linux
-- Git
+- Git and GitHub
 - Docker
 - Airflow
 - Terraform basics
+- dbt
+- SQL modelling
+- GitHub Actions
+- CI/CD
 
-WEAK SPOTS / FUTURE LEARNING
+---
+
+## WEAK SPOTS / FUTURE LEARNING
+
 - Independent Python and SQL fundamentals.
 - Explaining Spark transformations and execution.
 - SCD Type 2 and MERGE.
@@ -151,17 +245,30 @@ WEAK SPOTS / FUTURE LEARNING
 - Azure security and infrastructure.
 - Databricks and Unity Catalog.
 - Terraform state and imports.
+- dbt model execution and debugging.
+- Understanding CI/CD workflows independently.
 
-GIT STATUS
+---
+
+## GIT STATUS
+
+Last previously recorded checkpoint:
 - Branch: main.
 - Two local commits ahead of origin/main.
-- Latest commit: 34bfddb.
-- Working tree was clean after the latest commit.
-- Changes have not yet been pushed.
+- Latest recorded commit: 34bfddb.
 
-EXACT NEXT STEP
-Phase 7 — Protect Terraform state and prepare to import
-existing Azure resources into Terraform.
+Subsequent work:
+- dbt models and tests committed.
+- Latest reported commit: 5702a95.
+- GitHub Actions workflow run #5 passed.
+
+Verify current Git status before treating the repository as fully synchronised.
+
+---
+
+## EXACT NEXT STEP
+
+Phase 7 — Protect Terraform state and prepare to import existing Azure resources into Terraform.
 
 Before importing:
 1. Confirm Terraform state files are ignored.
@@ -169,3 +276,5 @@ Before importing:
 3. Inspect existing Azure resource IDs.
 4. Import resources one at a time.
 5. Verify Terraform plans do not unexpectedly create or destroy resources.
+
+Do not deploy or modify Azure resources without reviewing the plan and confirming potential costs.
