@@ -1,3 +1,4 @@
+
 name: NeoLedger CI
 
 on:
@@ -7,7 +8,7 @@ on:
     branches: [main]
 
 jobs:
-  python-tests:
+  python-checks:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,8 +24,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest
+          pip install pytest ruff
 
-      - name: Run tests
-        run: |
-          PYTHONPATH=src pytest -v
+      - name: Run Ruff lint
+        run: ruff check src tests
+
+      - name: Run Python tests
+        run: PYTHONPATH=src pytest -v

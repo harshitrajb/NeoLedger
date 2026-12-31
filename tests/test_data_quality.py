@@ -1,26 +1,16 @@
 import sys
-from pathlib import Path
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
-
 from pyspark.sql import SparkSession
-from pyspark.sql.types import (
-    StructType,
-    StructField,
-    StringType,
-    DecimalType
-)
+from pyspark.sql.types import DecimalType, StringType, StructField, StructType
 
 # Make the src folder available for imports.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from data_quality import (
-    validate_customers,
-    validate_transactions,
-    build_reconciliation
-)
+from data_quality import build_reconciliation, validate_customers, validate_transactions
 
 
 @pytest.fixture(scope="session")

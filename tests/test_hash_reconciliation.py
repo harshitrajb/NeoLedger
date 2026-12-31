@@ -1,16 +1,15 @@
 
 import sys
-from pathlib import Path
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
-
 from pyspark.sql import SparkSession
 from pyspark.sql.types import (
-    StructType,
-    StructField,
-    StringType,
     DecimalType,
+    StringType,
+    StructField,
+    StructType,
 )
 
 # Make the project's src folder available for imports.
@@ -20,7 +19,6 @@ sys.path.insert(
 )
 
 from hash_reconciliation import build_hash_reconciliation
-
 
 
 @pytest.fixture(scope="session")

@@ -1,13 +1,12 @@
 from pathlib import Path
 
 from azure_storage import (
+    FILE_SYSTEM_NAME,
+    STORAGE_ACCOUNT_NAME,
     AzureCliCredential,
     DataLakeServiceClient,
-    STORAGE_ACCOUNT_NAME,
-    FILE_SYSTEM_NAME,
     upload_directory,
 )
-
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"

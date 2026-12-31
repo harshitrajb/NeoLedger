@@ -4,11 +4,11 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession
 from pyspark.sql.types import (
-    StructType,
-    StructField,
-    StringType,
     DateType,
     DecimalType,
+    StringType,
+    StructField,
+    StructType,
 )
 
 sys.path.insert(

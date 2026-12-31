@@ -1,9 +1,8 @@
 
 from pathlib import Path
 
-from pyspark.sql import SparkSession
 from delta import configure_spark_with_delta_pip
-
+from pyspark.sql import SparkSession
 
 # Locate the downloaded Azure customers table.
 TABLE_PATH = (

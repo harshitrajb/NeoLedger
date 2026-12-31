@@ -4,7 +4,6 @@ from pathlib import Path
 from azure.identity import AzureCliCredential
 from azure.storage.filedatalake import DataLakeServiceClient
 
-
 STORAGE_ACCOUNT_NAME = "neoledgerdl2026"
 FILE_SYSTEM_NAME = "neoledger"
 AZURE_DIRECTORY = "bronze/exchange_rates"

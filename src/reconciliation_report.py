@@ -1,6 +1,6 @@
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -32,7 +32,7 @@ def save_reconciliation_report(
     # Build the final report.
     report_data = {
         "project": "NeoLedger",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "overall_status": "PASS" if overall_passed else "FAIL",
         "reconciliation": reconciliation_reports,
         "hash_reconciliation": hash_reports,

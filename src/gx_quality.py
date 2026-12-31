@@ -2,7 +2,6 @@
 import great_expectations as gx
 import great_expectations.expectations as gxe
 
-
 VALID_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "INR"]
 
 VALID_EXCHANGE_RATE_CURRENCIES = ["CHF", "GBP", "INR", "USD"]

@@ -3,7 +3,6 @@ from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-
 VALID_CURRENCIES = ["CHF", "GBP", "INR", "USD"]
 
 

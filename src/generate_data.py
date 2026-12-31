@@ -1,8 +1,9 @@
 
 import csv
 import random
-from pathlib import Path
 from decimal import Decimal
+from pathlib import Path
+
 from faker import Faker
 
 # --------------------------------------------------

@@ -4,24 +4,20 @@ from delta import configure_spark_with_delta_pip
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import DecimalType
-from reconciliation_report import save_reconciliation_report
 
 from data_quality import (
-    validate_customers,
-    validate_transactions,
     build_reconciliation,
     print_reconciliation,
+    validate_customers,
+    validate_transactions,
 )
-
 from exchange_rate_quality import validate_exchange_rates
-
 from gx_quality import validate_with_gx
-
 from hash_reconciliation import (
     build_hash_reconciliation,
     print_hash_reconciliation,
 )
-
+from reconciliation_report import save_reconciliation_report
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 

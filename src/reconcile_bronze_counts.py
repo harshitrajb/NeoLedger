@@ -1,16 +1,10 @@
 import csv
-from datetime import datetime
 from pathlib import Path
 
-from pyspark.sql import SparkSession
-from pyspark.sql.functions import (
-    xxhash64,
-    col,
-    sum as spark_sum,
-    count
-)
 from delta import configure_spark_with_delta_pip
-
+from pyspark.sql import SparkSession
+from pyspark.sql.functions import col, count, xxhash64
+from pyspark.sql.functions import sum as spark_sum
 
 BASE_PATH = Path(__file__).resolve().parent.parent
 

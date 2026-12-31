@@ -5,7 +5,6 @@ from azure.core.exceptions import ResourceExistsError
 from azure.identity import AzureCliCredential
 from azure.storage.filedatalake import DataLakeServiceClient
 
-
 # Azure storage configuration
 STORAGE_ACCOUNT_NAME = "neoledgerdl2026"
 FILE_SYSTEM_NAME = "neoledger"
@@ -99,9 +98,7 @@ def main():
     )
 
     try:
-        file_system_client = service_client.get_file_system_client(
-            FILE_SYSTEM_NAME
-        )
+        service_client.get_file_system_client(FILE_SYSTEM_NAME)
 
         print("Connected to Azure Data Lake Gen2.")
 

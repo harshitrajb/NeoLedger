@@ -3,7 +3,6 @@ from pyspark.sql import functions as F
 from pyspark.sql.types import DecimalType
 from pyspark.sql.window import Window
 
-
 MONEY_TYPE = DecimalType(18, 2)
 
 VALID_CURRENCIES = ["EUR", "USD", "GBP", "CHF", "INR"]
@@ -174,7 +173,7 @@ def build_reconciliation(
     valid: DataFrame,
     quarantine: DataFrame,
     dataset_name: str,
-    amount_column: str = None,
+    amount_column: str | None = None,
     currency_column: str = "currency",
 ):
     """Compare raw records with valid and quarantined records."""
