@@ -1,0 +1,171 @@
+Project: NeoLedger — Banking Analytics ETL
+
+Current Phase:
+Phase 6 completed.
+Phase 7 — Azure and Terraform in progress.
+
+COMPLETED
+
+Phase 0 — Setup
+- Python 3.12.16 environment.
+- Java 17.
+- Git and GitHub repository.
+- PySpark environment.
+
+Phase 1–2 — Python, SQL and PySpark foundations
+- Python synthetic data generation.
+- PySpark DataFrame ETL pipeline.
+- Bronze, Silver and Gold layers.
+- PySpark transformations and aggregations.
+
+Phase 3 — Lakehouse pipeline
+- Delta Lake layers.
+- Synthetic customers and transactions.
+- Public ECB exchange-rate data ingestion.
+- Azure Bronze and Silver Delta validation.
+
+Phase 4 — Data quality and reconciliation
+- Data quality validation and quarantine.
+- 10 pytest tests passed.
+- Bronze row-count reconciliation.
+- Hash-total reconciliation.
+- Transaction amount reconciliation.
+- CSV reconciliation report generated and verified.
+
+Verified reconciliation:
+- Customers: 100 rows — MATCH.
+- Transactions: 1,000 rows — MATCH.
+- Exchange rates: 40 rows — MATCH.
+- All three hash totals — MATCH.
+- Transaction amount total: 2,447,912.38 — MATCH.
+
+Phase 5 — Linux and scripting
+- Bash pipeline execution script.
+- Logging and exit codes.
+- File permissions.
+- Environment variables.
+- cron.
+- grep, awk and sed.
+
+Phase 6 — Docker and Airflow
+- Dockerfile created.
+- Docker image built: neoledger-etl:local.
+- Docker image architecture: linux/arm64.
+- Airflow DAG created.
+- Daily schedule configured.
+- Bash sensor configured.
+- Retry and retry delay configured.
+- Backfill tested.
+- Failure callback tested.
+- DAG import errors checked: none.
+- DAG and task listings verified.
+
+Phase 7 — Azure (partially completed)
+- Azure for Students subscription.
+- Resource group: rg-neoledger-dev.
+- ADLS Gen2 storage account: neoledgerdl2026.
+- Azure Data Factory: adf-neoledger-dev-2026.
+- ADF ingestion pipeline created.
+- Three sequential Copy activities.
+- Managed identity configured.
+- Storage Blob Data Contributor role assigned.
+- Linked service connection tested successfully.
+- Azure monthly budget alert configured.
+- Terraform installed and initialized.
+- AzureRM provider v5.16.0.
+- Terraform configuration validated successfully.
+
+PENDING
+- Terraform state protection and import of existing Azure resources.
+- Key Vault setup and access.
+- Remaining Azure security and infrastructure work.
+- Databricks and Unity Catalog.
+- Lineage validation.
+
+REPO STRUCTURE
+NeoLedger/
+├── dags/
+│   └── neoledger_etl_dag.py
+├── data/
+│   └── raw/
+├── infra/
+│   └── azure/
+│       ├── versions.tf
+│       └── .terraform.lock.hcl
+├── scripts/
+│   └── run_pipeline.sh
+├── src/
+│   ├── etl_pipeline.py
+│   ├── generate_data.py
+│   └── other ETL and validation scripts
+├── tests/
+│   └── test_data_quality.py
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── requirements.txt
+├── run_pipeline.sh
+└── progress.txt
+
+TOOL VERSIONS
+- Python 3.12.16
+- PySpark 4.1.1
+- Delta Python 4.3.1
+- Java 17.0.21.1
+- Azure CLI 2.94.1
+- Terraform 1.17.3
+- AzureRM provider 5.16.0
+- Airflow 3.4.1
+- Docker image: linux/arm64
+
+DECISIONS
+- Synthetic and public data only.
+- Spark local[2], 2 GB driver memory.
+- Terraform state must remain local and excluded from Git.
+- Azure budget alert is not a spending cap.
+- No new paid cloud resources without explicit cost warning.
+- Airflow failure callback currently logs an alert; no external notification service.
+- Keep generated data, logs and reports out of Git.
+
+SKILLS PRACTISED
+- Python
+- PySpark
+- Delta Lake
+- Medallion architecture
+- Data quality
+- Reconciliation
+- Azure ADLS Gen2
+- Azure Data Factory
+- Bash
+- Linux
+- Git
+- Docker
+- Airflow
+- Terraform basics
+
+WEAK SPOTS / FUTURE LEARNING
+- Independent Python and SQL fundamentals.
+- Explaining Spark transformations and execution.
+- SCD Type 2 and MERGE.
+- Deduplication and PII masking.
+- Azure security and infrastructure.
+- Databricks and Unity Catalog.
+- Terraform state and imports.
+
+GIT STATUS
+- Branch: main.
+- Two local commits ahead of origin/main.
+- Latest commit: 34bfddb.
+- Working tree was clean after the latest commit.
+- Changes have not yet been pushed.
+
+EXACT NEXT STEP
+Phase 7 — Protect Terraform state and prepare to import
+existing Azure resources into Terraform.
+
+Before importing:
+1. Confirm Terraform state files are ignored.
+2. Protect the local state directory.
+3. Inspect existing Azure resource IDs.
+4. Import resources one at a time.
+5. Verify Terraform plans do not unexpectedly create or destroy resources.
