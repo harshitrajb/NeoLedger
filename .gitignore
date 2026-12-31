@@ -30,3 +30,6 @@ data/azure_validation/
 
 # Generated reports
 reports/
+
+# Generated ETL exports
+data/exports/

@@ -34,3 +34,29 @@ resource "azurerm_data_factory" "neoledger" {
     project     = "NeoLedger"
   }
 }
+
+data "azurerm_client_config" "current" {}
+
+resource "azurerm_key_vault" "neoledger" {
+  name                = "neoledgerkv2026"
+  location            = "germanywestcentral"
+  resource_group_name = azurerm_resource_group.neoledger.name
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  sku_name            = "standard"
+
+  soft_delete_retention_days = 7
+  purge_protection_enabled   = true
+
+  rbac_authorization_enabled = true
+
+  tags = {
+    environment = "dev"
+    project     = "NeoLedger"
+  }
+}
+
+resource "azurerm_role_assignment" "adf_key_vault_secrets" {
+  scope                = azurerm_key_vault.neoledger.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id         = "48f685b3-c843-4c94-b7e5-92d2892c16a6"
+}
