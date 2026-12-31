@@ -1,0 +1,11 @@
+.venv/
+.airflow_venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+reports/
+data/processed/
+data/azure_validation/

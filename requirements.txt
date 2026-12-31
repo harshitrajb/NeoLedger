@@ -1,0 +1,7 @@
+pyspark==4.1.1
+delta-spark==4.3.1
+great-expectations==1.25.0
+Faker==40.83.0
+pytest==9.2.0
+azure-identity==1.27.1
+azure-storage-file-datalake==12.26.1

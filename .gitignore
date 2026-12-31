@@ -23,3 +23,10 @@ __pycache__/
 
 # Pytest cache
 .pytest_cache/
+
+# Generated ETL data and validation outputs
+data/processed/
+data/azure_validation/
+
+# Generated reports
+reports/
