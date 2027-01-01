@@ -21,7 +21,8 @@ See [System Architecture](docs/architecture.md).
 | Programming | Python 3.12, SQL |
 | Big Data | Apache Spark, PySpark |
 | Storage | Delta Lake |
-| Data Modelling | dbt Core, dbt Databricks |
+| Data Modelling | dbt Core, dbt Databricks, dbt Snowflake |
+| Data Warehouses | Databricks, Snowflake |
 | Cloud | Microsoft Azure |
 | Cloud Storage | Azure Data Lake Storage Gen2 |
 | Orchestration / Ingestion | Azure Data Factory |
@@ -107,6 +108,21 @@ Additional implementation:
 
 See [dbt Project Documentation](neoledger_dbt/README.md).
 
+### Cross-Warehouse Execution
+
+The same dbt project runs against both Databricks and Snowflake.
+
+| Validation | Databricks | Snowflake |
+|---|---|---|
+| Models | 4 | 4 |
+| Data tests | 15 passed | 15 passed |
+| Customer snapshot | Configured | 100 rows snapshotted |
+| Documentation | Generated | Generated |
+
+Snowflake uses a separate dbt target. Databricks remains the default target.
+
+The Snowflake Gold input table was loaded from the 432-row Databricks Gold export.
+
 ## Azure Infrastructure
 
 Azure infrastructure is managed using Terraform.
@@ -186,8 +202,8 @@ NeoLedger/
 
 ## Project Status
 
-NeoLedger is an evolving portfolio project demonstrating practical data engineering concepts across Python, PySpark, Delta Lake, Azure, dbt and infrastructure automation.
+NeoLedger has implemented an end-to-end banking analytics pipeline across Python, PySpark, Delta Lake, Azure, Databricks, Snowflake, dbt, Docker, Airflow and CI/CD.
 
-Further planned development includes Linux scripting, Docker, Airflow, Hadoop/Hive, Scala Spark development, performance tuning and expanded CI/CD automation.
+Further planned development includes Hadoop/Hive, Scala Spark development and performance tuning.
 
 **Project Goal:** Build a reliable, reproducible and explainable banking analytics data platform.
