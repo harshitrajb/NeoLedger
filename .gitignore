@@ -33,3 +33,6 @@ reports/
 
 # Generated ETL exports
 data/exports/
+
+# Local Snowflake data exports
+neoledger_dbt/data/snowflake/
