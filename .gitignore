@@ -29,10 +29,23 @@ data/processed/
 data/azure_validation/
 
 # Generated reports
-reports/
+reports/*
+!reports/spark_tuning_benchmark.md
 
 # Generated ETL exports
 data/exports/
 
 # Local Snowflake data exports
 neoledger_dbt/data/snowflake/
+
+# sbt build output
+target/
+project/target/
+
+# Scala build tools
+.bsp/
+.metals/
+.idea/
+
+# macOS
+.DS_Store

@@ -2,13 +2,12 @@
 
 ## CURRENT STATUS
 
-Phase 0–6: Completed.
-
-Phase 7 — Azure and Terraform: In progress.
-
-Phase 8 — Data Warehouse and dbt: Partially completed.
-
-Phase 9 — CI/CD and Documentation: Partially completed.
+- Phases 0–6: Completed.
+- Phase 7 — Azure and Terraform: Partially completed.
+- Phase 8 — Data Warehouse and dbt: Partially completed.
+- Phase 9 — CI/CD and Documentation: Implemented; final repository CI verification pending.
+- Phase 10 — Hadoop and Hive: Completed.
+- Phase 11 — Scala and Spark Tuning: Implementation and benchmarks completed; final documentation and Git verification pending.
 
 ---
 
@@ -107,6 +106,28 @@ Note: Live execution against a Databricks warehouse has not yet been established
 - Architecture documentation updated.
 - ADR-001 updated.
 
+### Phase 10 — Hadoop and Hive
+- Local Hadoop 3.5.0 and Hive 4.2.1.
+- HDFS and YARN.
+- Hive Metastore and HiveQL.
+- MapReduce WordCount successfully executed.
+- ORC, partitioning and bucketing.
+- Migrated 100 Hive ORC customer records into Delta Lake.
+- Hive-to-Delta record-count parity: MATCH.
+
+### Phase 11 — Scala and Spark Tuning
+- Scala 2.13.17 and sbt 1.10.7.
+- Spark 4.1.1 Dataset API job.
+- ScalaTest: 1 test passed.
+- JAR packaging successful.
+- Generated 200,000 synthetic transactions with 90% key skew.
+- Benchmarked shuffle partitioning.
+- Compared normal and broadcast joins.
+- Compared AQE enabled and disabled.
+- Compared normal and salted aggregation.
+- Compared 16 and 2 Parquet output files.
+- Recorded measured timings in reports/spark_tuning_benchmark.md.
+- Created neoledger_scala/README.md.
 ---
 
 ## PENDING
@@ -125,15 +146,18 @@ Note: Live execution against a Databricks warehouse has not yet been established
 - Verify generated analytical tables.
 
 ### Phase 9 — CI/CD and Documentation
-- Review final documentation.
-- Complete remaining architecture decision records only where useful.
 - Final repository review.
 - Verify CI on the final committed state.
 
-### Later phases
-- Hadoop and Hive.
-- Scala and Spark performance tuning.
-- Power BI belongs to the separate GreenGrid project, not NeoLedger.
+### Phase 11 — Finalisation
+- Final documentation review.
+- Update root README and architecture documentation where appropriate.
+- Git status verification.
+- Commit and push Phase 11 changes.
+- Verify final GitHub Actions workflow.
+
+Power BI belongs to the separate GreenGrid project, not NeoLedger.
+
 
 ---
 
@@ -165,9 +189,17 @@ NeoLedger/
 │   ├── tests/
 │   ├── dbt_project.yml
 │   └── README.md
+├── neoledger_scala/
+│   ├── project/
+│   ├── src/
+│   │   ├── main/scala/
+│   │   └── test/scala/
+│   ├── build.sbt
+│   └── README.md
 ├── reports/
 ├── scripts/
 │   └── run_pipeline.sh
+│   └── spark_tuning_benchmark.md
 ├── src/
 │   ├── etl_pipeline.py
 │   ├── generate_data.py
@@ -196,6 +228,9 @@ NeoLedger/
 - dbt Core 1.12.8
 - dbt-databricks 1.13.2
 - Docker image: linux/arm64
+- Scala 2.13.17
+- sbt 1.10.7
+- ScalaTest 3.2.20
 
 ---
 
@@ -207,7 +242,7 @@ NeoLedger/
 - Azure budget alert is not a spending cap.
 - No new paid cloud resources without explicit cost warning.
 - Airflow failure callback currently logs an alert; no external notification service.
-- Keep generated data, logs and reports out of Git.
+- Keep generated data, logs and generated reports out of Git; commit the measured Spark tuning benchmark report.
 - CI validates dbt parsing; it does not prove live warehouse execution.
 - CI validates Terraform configuration; it does not deploy Azure resources.
 
@@ -233,6 +268,14 @@ NeoLedger/
 - SQL modelling
 - GitHub Actions
 - CI/CD
+- Scala
+- Spark Dataset API
+- ScalaTest
+- Spark performance tuning
+- Broadcast joins
+- Adaptive Query Execution
+- Data skew and salting
+- Parquet file optimisation
 
 ---
 
@@ -268,13 +311,16 @@ Verify current Git status before treating the repository as fully synchronised.
 
 ## EXACT NEXT STEP
 
-Phase 7 — Protect Terraform state and prepare to import existing Azure resources into Terraform.
+Finalise Phase 11 and verify repository integrity.
 
-Before importing:
-1. Confirm Terraform state files are ignored.
-2. Protect the local state directory.
-3. Inspect existing Azure resource IDs.
-4. Import resources one at a time.
-5. Verify Terraform plans do not unexpectedly create or destroy resources.
+1. Finish progress.txt and documentation updates.
+2. Inspect Git status and staged changes.
+3. Run Scala tests and verify JAR packaging.
+4. Commit Phase 11 changes.
+5. Push to GitHub.
+6. Verify GitHub Actions on the final commit.
+7. Produce the final NeoLedger project checkpoint.
+
+Do not create new paid cloud resources without explicit approval.
 
 Do not deploy or modify Azure resources without reviewing the plan and confirming potential costs.

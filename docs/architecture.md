@@ -1,3 +1,5 @@
+
+
 # NeoLedger Architecture
 
 ## 1. Overview
@@ -10,7 +12,7 @@ Its central objective is:
 
 **What happened in the bank, and can we trust the numbers?**
 
-The architecture follows a Medallion Lakehouse pattern with Bronze, Silver and Gold data layers.
+The architecture follows a Medallion Lakehouse pattern with Bronze, Silver and Gold data layers, complemented by distributed processing, analytical modelling, orchestration, infrastructure automation and performance benchmarking.
 
 ## 2. Architecture Diagram
 
@@ -22,13 +24,22 @@ flowchart TD
         C["ECB API<br/>Exchange Rates"]
     end
 
-    subgraph INGESTION["2. Data Ingestion"]
+    subgraph INGESTION["2. Data Ingestion and Orchestration"]
         D["Python Data Generation and Ingestion"]
         E["Azure Data Factory<br/>Copy Pipeline"]
+        AF["Apache Airflow<br/>DAG Orchestration"]
+        DO["Docker<br/>Containerised ETL"]
     end
 
-    subgraph STORAGE["3. Cloud Storage"]
+    subgraph STORAGE["3. Storage and Distributed Processing"]
         F["Azure Data Lake Storage Gen2"]
+        HD["Hadoop HDFS"]
+        YARN["YARN"]
+        MR["MapReduce"]
+        HIVE["Apache Hive<br/>HiveQL / ORC"]
+        HD --> YARN
+        YARN --> MR
+        HD --> HIVE
     end
 
     subgraph LAKEHOUSE["4. Medallion Lakehouse"]
@@ -56,14 +67,25 @@ flowchart TD
         R["Customer Dimension"]
         S["Currency Dimension"]
         T["Customer-Currency Fact"]
+        SN["Snowflake Target"]
         P --> Q
         Q --> R
         Q --> S
         R --> T
         S --> T
+        Q -. "Separate target configuration" .-> SN
     end
 
-    subgraph INFRA["7. Infrastructure and Security"]
+    subgraph SCALA["7. Scala and Spark Development"]
+        SC["Scala Dataset API Job"]
+        ST["ScalaTest"]
+        JAR["Packaged JAR"]
+        SC --> ST
+        SC --> JAR
+        BENCH["Spark Tuning Benchmarks<br/>Shuffle / Broadcast / AQE / Salting / Parquet"]
+    end
+
+    subgraph INFRA["8. Infrastructure and Security"]
         U["Terraform"]
         V["Azure Resource Group"]
         W["ADLS Gen2 / Data Factory"]
@@ -73,14 +95,14 @@ flowchart TD
         V --> X
     end
 
-    subgraph CICD["8. Continuous Integration"]
-        Y["GitHub Actions"]
-        Z["Python: Ruff + pytest"]
-        AA["dbt: Project Parse"]
-        AB["Terraform: Format + Validate"]
-        Y --> Z
-        Y --> AA
-        Y --> AB
+    subgraph CICD["9. Continuous Integration"]
+        GH["GitHub Actions"]
+        PY["Python: Ruff + pytest"]
+        DB["dbt: Project Parse"]
+        TF["Terraform: Format + Validate"]
+        GH --> PY
+        GH --> DB
+        GH --> TF
     end
 
     A --> D
@@ -90,12 +112,21 @@ flowchart TD
     E --> F
     F --> G
 
+    AF -. "Schedules and monitors" .-> DO
+    DO -. "Executes ETL" .-> D
+
     G --> J
     J --> H
     G --> L
 
     I --> P
+    HIVE -. "100 customer records migrated" .-> G
+
+    I -. "Synthetic benchmark workload" .-> SC
+    I -. "Synthetic benchmark workload" .-> BENCH
 ```
+
+The diagram represents the implemented components and their logical relationships. Dashed connections indicate supporting integrations or separate execution paths rather than a fully automated production deployment.
 
 ## 3. Architecture Components
 
@@ -109,19 +140,54 @@ The project uses three primary data sources:
 
 No real banking customer data or employer data is used.
 
-### 3.2 Data Ingestion
+### 3.2 Data Ingestion and Orchestration
 
 Python handles synthetic data generation and external API ingestion.
 
 Azure Data Factory provides a cloud-based ingestion pipeline to transfer source datasets into Azure Data Lake Storage Gen2.
 
-### 3.3 Cloud Storage
+Apache Airflow provides workflow orchestration through a DAG with:
 
-Azure Data Lake Storage Gen2 provides cloud storage for the project datasets.
+- Daily scheduling.
+- Task dependencies.
+- Bash sensor.
+- Retry configuration.
+- Failure callback.
 
-The lakehouse follows the Bronze, Silver and Gold medallion architecture using Delta Lake.
+Docker provides a containerised execution environment for the ETL application.
+
+### 3.3 Storage and Distributed Processing
+
+**Azure Data Lake Storage Gen2**
+
+Provides cloud storage for the project datasets and supports the lakehouse implementation.
+
+**Hadoop**
+
+The local Hadoop environment demonstrates distributed storage and processing through:
+
+- Hadoop Distributed File System (HDFS).
+- Yet Another Resource Negotiator (YARN).
+- MapReduce execution.
+
+**Apache Hive**
+
+Hive provides SQL-based access to distributed data.
+
+Implemented functionality includes:
+
+- Hive Metastore.
+- HiveQL.
+- ORC storage format.
+- Partitioning and bucketing.
+
+A set of 100 Hive ORC customer records was migrated into Delta Lake.
+
+**Hive-to-Delta record-count parity: MATCH.**
 
 ### 3.4 Medallion Lakehouse
+
+The lakehouse follows the Bronze, Silver and Gold medallion architecture using Delta Lake.
 
 **Bronze Layer — Raw Data**
 
@@ -154,6 +220,7 @@ Implemented validation and reconciliation mechanisms include:
 - Hash-total reconciliation.
 - Transaction amount reconciliation.
 - CSV reconciliation reporting.
+- Automated Python tests.
 
 The reconciliation process compares corresponding datasets to identify inconsistencies between local and cloud storage.
 
@@ -178,11 +245,70 @@ Additional dbt functionality includes:
 - Custom SQL data quality tests.
 - Customer dimension snapshot configuration.
 
-The project uses dbt Core with the Databricks adapter.
+The project uses dbt Core with Databricks and Snowflake adapter configurations.
 
-The intended execution target is Databricks SQL. CI validates the dbt project structure without connecting to a live warehouse.
+Snowflake validation has been performed separately, including model execution and data tests.
 
-### 3.7 Infrastructure as Code
+Databricks remains the default target configuration. Live execution against a Databricks warehouse has not yet been established by the documented CI checks.
+
+### 3.7 Scala and Spark Development
+
+The `neoledger_scala/` directory contains the Scala-based Spark development module.
+
+Technology stack:
+
+- Scala 2.13.17.
+- Apache Spark 4.1.1.
+- sbt 1.10.7.
+- ScalaTest 3.2.20.
+- Java 17.
+
+The Scala Dataset API job:
+
+- Processes transaction records.
+- Filters completed transactions.
+- Groups transactions by customer.
+- Calculates customer-level transaction totals.
+
+ScalaTest validates the expected customer transaction totals.
+
+**Test result: 1 test passed.**
+
+JAR packaging was also successfully verified.
+
+### 3.8 Spark Performance Benchmarking
+
+Local Spark performance experiments were conducted using 200,000 synthetic transactions, with 90% key skew.
+
+The following techniques were benchmarked:
+
+- Shuffle partitioning with 2, 8 and 16 partitions.
+- Normal joins versus broadcast joins.
+- Adaptive Query Execution (AQE) enabled versus disabled.
+- Normal aggregation versus salted aggregation.
+- Parquet output using 16 versus 2 partitions.
+
+Selected measured median results:
+
+| Experiment | Configuration | Median |
+|---|---|---:|
+| Shuffle partitioning | 2 partitions | 54 ms |
+| Shuffle partitioning | 8 partitions | 74 ms |
+| Shuffle partitioning | 16 partitions | 96 ms |
+| Join strategy | Normal join | 152 ms |
+| Join strategy | Broadcast join | 79 ms |
+| AQE | Disabled | 79 ms |
+| AQE | Enabled | 60 ms |
+| Skew handling | Normal aggregation | 59 ms |
+| Skew handling | Salted aggregation | 56 ms |
+| Parquet output | 16 files | 520 ms |
+| Parquet output | 2 files | 171 ms |
+
+These results are specific to the local execution environment and benchmark workload. They should not be treated as universal performance guarantees.
+
+Full results and methodology are documented in `reports/spark_tuning_benchmark.md`.
+
+### 3.9 Infrastructure as Code
 
 Terraform manages the Azure infrastructure configuration.
 
@@ -198,7 +324,9 @@ Terraform configuration is maintained in `infra/azure/`.
 
 Infrastructure validation is performed through formatting and configuration checks without deploying resources in CI.
 
-### 3.8 Continuous Integration
+Terraform state protection and further infrastructure security work remain pending.
+
+### 3.10 Continuous Integration
 
 GitHub Actions automates project validation on pushes and pull requests targeting the `main` branch.
 
@@ -222,19 +350,21 @@ Security considerations include:
 - Terraform state files excluded from source control.
 - Azure Key Vault configured for secret management.
 - Role-based access configuration for Azure resources.
+- Cost-aware cloud resource management.
+
+Further Azure security and governance work, including Databricks Unity Catalog and lineage validation, remains pending.
 
 ## 5. Future Extensions
 
-The following capabilities are planned extensions and are not represented as completed implementations:
+The following capabilities are planned extensions or remaining development work and are not represented as completed implementations:
 
-- Bash-based ETL execution, logging and scheduling.
-- Apache Airflow DAG orchestration.
-- Docker containerisation.
-- Hadoop and Hive integration.
-- Scala-based Spark development.
-- Spark performance benchmarking and tuning.
+- Terraform state protection and import of existing Azure resources.
+- Completion of Azure Key Vault integration and security configuration.
+- Databricks Unity Catalog and lineage validation.
+- Live Databricks warehouse execution and dbt model validation.
 - Advanced Slowly Changing Dimension Type 2 implementation.
-- Expanded CI/CD automation.
+- Expanded CI/CD automation and final repository verification.
+- Additional Spark performance experiments on larger workloads.
 
 ## 6. Design Principles
 
@@ -246,6 +376,7 @@ NeoLedger follows these principles:
 4. **Security:** Never expose credentials or real customer information.
 5. **Cost awareness:** Prefer free-tier services and lightweight local execution where possible.
 6. **Transparency:** Clearly distinguish implemented capabilities from planned extensions.
+7. **Performance awareness:** Measure execution behaviour before making optimisation decisions.
 
 ## 7. Core Objective
 
