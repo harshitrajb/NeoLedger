@@ -70,3 +70,24 @@ Package:
 ```bash
 sbt package
 ```
+
+## Run the Packaged JAR
+
+After packaging, run the application from the NeoLedger root directory:
+
+```bash
+spark-submit \
+  --class NeoLedgerJob \
+  --master 'local[2]' \
+  neoledger_scala/target/scala-2.13/neoledger-scala_2.13-1.0.0.jar
+```
+
+Expected output:
+
+| Customer ID | Total Amount |
+|---:|---:|
+| 101 | 800.0 |
+| 102 | 700.0 |
+| 103 | 400.0 |
+
+This application JAR uses the Spark runtime supplied by the local PySpark installation; it is not a standalone fat JAR.
