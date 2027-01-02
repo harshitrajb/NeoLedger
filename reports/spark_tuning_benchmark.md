@@ -31,9 +31,9 @@ AQE disabled.
 
 | Shuffle partitions | Median time |
 |---:|---:|
-| 2 | 54 ms |
-| 8 | 74 ms |
-| 16 | 96 ms |
+| 2 | 99 ms |
+| 8 | 128 ms |
+| 16 | 142 ms |
 
 Best observed configuration: 2 partitions.
 
@@ -41,8 +41,8 @@ Best observed configuration: 2 partitions.
 
 | Strategy | Median time | Joined rows |
 |---|---:|---:|
-| Normal join | 152 ms | 200,000 |
-| Broadcast join | 79 ms | 200,000 |
+| Normal join | 137 ms | 200,000 |
+| Broadcast join | 69 ms | 200,000 |
 
 Broadcast join was faster in this experiment.
 
@@ -50,8 +50,8 @@ Broadcast join was faster in this experiment.
 
 | AQE configuration | Median time | Groups |
 |---|---:|---:|
-| Disabled | 79 ms | 1,000 |
-| Enabled | 60 ms | 1,000 |
+| Disabled | 54 ms | 1,000 |
+| Enabled | 44 ms | 1,000 |
 
 AQE was faster in this experiment.
 
@@ -59,17 +59,17 @@ AQE was faster in this experiment.
 
 | Strategy | Median time | Groups |
 |---|---:|---:|
-| Normal aggregation | 59 ms | 1,000 |
-| Salted aggregation | 56 ms | 1,000 |
+| Normal aggregation | 53 ms | 1,000 |
+| Salted aggregation | 57 ms | 1,000 |
 
-The salted aggregation was slightly faster. The difference was small.
+Salting was slightly slower in this experiment.
 
 ### Small files
 
 | Output configuration | Parquet files | Median write time |
 |---|---:|---:|
-| Many files | 16 | 520 ms |
-| Fewer files | 2 | 171 ms |
+| Many files | 16 | 601 ms |
+| Fewer files | 2 | 228 ms |
 
 Writing fewer files was faster in this experiment.
 
@@ -80,7 +80,7 @@ For this local synthetic workload:
 1. Two shuffle partitions produced the lowest aggregation time.
 2. Explicit broadcast join was faster than the normal join.
 3. AQE enabled produced a lower median aggregation time.
-4. Salting produced a small improvement for the skewed aggregation.
+4. Salting did not improve aggregation performance.
 5. Writing two Parquet files was faster than writing sixteen.
 
 These observations are workload-specific. JVM warm-up, caching, local
