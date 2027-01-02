@@ -1,0 +1,74 @@
+services:
+  namenode:
+    image: ghcr.io/apache/hadoop:3.5.0
+    container_name: neoledger-namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - ./config/hadoop:/opt/hadoop/etc/hadoop
+      - ./data/namenode:/opt/hadoop/data/name
+      - ../../data/raw:/opt/hadoop/input:ro
+    environment:
+      ENSURE_NAMENODE_DIR: /opt/hadoop/data/name
+    restart: unless-stopped
+
+  datanode:
+    image: ghcr.io/apache/hadoop:3.5.0
+    container_name: neoledger-datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    depends_on:
+      - namenode
+    ports:
+      - "9864:9864"
+    volumes:
+      - ./config/hadoop:/opt/hadoop/etc/hadoop
+      - ./data/datanode:/opt/hadoop/data/data
+    restart: unless-stopped
+
+  resourcemanager:
+    image: ghcr.io/apache/hadoop:3.5.0
+    container_name: neoledger-resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    depends_on:
+      - namenode
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./config/hadoop:/opt/hadoop/etc/hadoop
+    restart: unless-stopped
+ 
+  nodemanager:
+    image: ghcr.io/apache/hadoop:3.5.0
+    container_name: neoledger-nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    depends_on:
+      - resourcemanager
+      - datanode
+    volumes:
+      - ./config/hadoop:/opt/hadoop/etc/hadoop
+    restart: unless-stopped
+  hive:
+    image: apache/hive:4.2.1
+    container_name: neoledger-hive
+    hostname: hive
+    depends_on:
+      - namenode
+    ports:
+      - "10000:10000"
+      - "10002:10002"
+    environment:
+      SERVICE_NAME: hiveserver2
+      DB_DRIVER: derby
+      HIVE_CUSTOM_CONF_DIR: /hive_custom_conf
+      HIVESERVER2_PID_DIR: /tmp
+    volumes:
+      - ./config/hive:/hive_custom_conf:ro
+      - ./data/hive-metastore:/opt/hive/data
+      - ./config/hadoop:/hadoop_conf:ro
+    restart: unless-stopped

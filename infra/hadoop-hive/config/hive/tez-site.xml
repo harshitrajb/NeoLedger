@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<configuration>
+
+    <property>
+        <name>tez.lib.uris</name>
+        <value>hdfs://namenode:9000/apps/tez/tez-0.10.5.tar.gz#tez</value>
+    </property>
+
+    <property>
+        <name>tez.use.cluster.hadoop-libs</name>
+        <value>true</value>
+    </property>
+
+    <property>
+        <name>tez.lib.uris.classpath</name>
+        <value>./tez/*:./tez/lib/*</value>
+    </property>
+
+</configuration>
