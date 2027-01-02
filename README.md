@@ -57,6 +57,7 @@ The pipeline uses the Bronze, Silver and Gold medallion architecture.
 - Applies data quality validation.
 - Handles invalid records through quarantine logic.
 - Prepares cleaned customer, transaction and exchange-rate datasets.
+- **PII protection:** Removes synthetic customer email addresses from the Silver customer table before storage. This is column removal, not field masking.
 
 ### Gold — Analytics-ready Data
 
@@ -127,7 +128,7 @@ The dbt project includes configurations for Databricks and Snowflake.
 
 Snowflake uses a separate dbt target. Databricks remains the default target.
 
-The Snowflake Gold input table was loaded from the 432-row Databricks Gold export.
+The Snowflake validation used a 432-row Gold customer summary CSV input. Its provenance from a live Databricks export has not been established.
 
 Note: Live execution against a Databricks warehouse has not yet been established by the documented CI checks. The Snowflake validation results are separate from Databricks live execution.
 
@@ -195,17 +196,17 @@ Selected measured median results:
 
 | Experiment | Configuration | Median |
 |---|---|---:|
-| Shuffle partitioning | 2 partitions | 54 ms |
-| Shuffle partitioning | 8 partitions | 74 ms |
-| Shuffle partitioning | 16 partitions | 96 ms |
-| Join strategy | Normal join | 152 ms |
-| Join strategy | Broadcast join | 79 ms |
-| AQE | Disabled | 79 ms |
-| AQE | Enabled | 60 ms |
-| Skew handling | Normal aggregation | 59 ms |
-| Skew handling | Salted aggregation | 56 ms |
-| Parquet output | 16 files | 520 ms |
-| Parquet output | 2 files | 171 ms |
+| Shuffle partitioning | 2 partitions | 99 ms |
+| Shuffle partitioning | 8 partitions | 128 ms |
+| Shuffle partitioning | 16 partitions | 142 ms |
+| Join strategy | Normal join | 137 ms |
+| Join strategy | Broadcast join | 69 ms |
+| AQE | Disabled | 54 ms |
+| AQE | Enabled | 44 ms |
+| Skew handling | Normal aggregation | 53 ms |
+| Skew handling | Salted aggregation | 57 ms |
+| Parquet output | 16 files | 601 ms |
+| Parquet output | 2 files | 228 ms |
 
 These are local benchmark observations, not universal performance guarantees. Results depend on the workload, execution environment and Spark configuration.
 
