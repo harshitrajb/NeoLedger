@@ -5,10 +5,9 @@
 - Phases 0–6: Completed.
 - Phase 7 — Azure and Terraform: Partially completed.
 - Phase 8 — Data Warehouse and dbt: Partially completed.
-- Phase 9 — CI/CD and Documentation: Implemented; final repository CI verification pending.
+- Phase 9 — CI/CD and Documentation: Completed; final GitHub Actions run passed.
 - Phase 10 — Hadoop and Hive: Completed.
-- Phase 11 — Scala and Spark Tuning: Implementation and benchmarks completed; final documentation and Git verification pending.
-
+- Phase 11 — Scala and Spark Tuning: Completed, including implementation, benchmarks, documentation and Git verification.
 ---
 
 ## COMPLETED
@@ -95,13 +94,14 @@ Verified reconciliation:
 
 Note: Live execution against a Databricks warehouse has not yet been established by the documented CI checks.
 
-### Phase 9 — CI/CD and Documentation (partially completed)
+### Phase 9 — CI/CD and Documentation (completed)
 - GitHub Actions workflow configured.
 - Python linting with Ruff.
 - Python tests with pytest.
 - dbt project parsing in CI.
 - Terraform formatting and validation in CI.
-- Latest reported workflow run passed.
+- GitHub Actions workflow run #11 passed on commit 21d7c78.
+- Python lint and tests, dbt validation and Terraform validation all passed.
 - Root README updated.
 - Architecture documentation updated.
 - ADR-001 updated.
@@ -145,17 +145,6 @@ Note: Live execution against a Databricks warehouse has not yet been established
 - Execute dbt tests against the target.
 - Verify generated analytical tables.
 
-### Phase 9 — CI/CD and Documentation
-- Final repository review.
-- Verify CI on the final committed state.
-
-### Phase 11 — Finalisation
-- Final documentation review.
-- Update root README and architecture documentation where appropriate.
-- Git status verification.
-- Commit and push Phase 11 changes.
-- Verify final GitHub Actions workflow.
-
 Power BI belongs to the separate GreenGrid project, not NeoLedger.
 
 
@@ -197,9 +186,9 @@ NeoLedger/
 │   ├── build.sbt
 │   └── README.md
 ├── reports/
+│   └── spark_tuning_benchmark.md
 ├── scripts/
 │   └── run_pipeline.sh
-│   └── spark_tuning_benchmark.md
 ├── src/
 │   ├── etl_pipeline.py
 │   ├── generate_data.py
@@ -295,15 +284,13 @@ NeoLedger/
 
 ## GIT STATUS
 
-Last previously recorded checkpoint:
 - Branch: main.
-- Two local commits ahead of origin/main.
-- Latest recorded commit: 34bfddb.
-
-Subsequent work:
-- dbt models and tests committed.
-- Latest reported commit: 5702a95.
-- GitHub Actions workflow run #5 passed.
+- Latest commit: 21d7c78.
+- Phase 11 implementation and documentation commit: cbeaabb.
+- CI import-order correction: 21d7c78.
+- Both commits pushed to origin/main.
+- GitHub Actions workflow run #11 passed.
+- Working tree was clean after the latest push.
 
 Verify current Git status before treating the repository as fully synchronised.
 
@@ -311,16 +298,10 @@ Verify current Git status before treating the repository as fully synchronised.
 
 ## EXACT NEXT STEP
 
-Finalise Phase 11 and verify repository integrity.
-
-1. Finish progress.txt and documentation updates.
-2. Inspect Git status and staged changes.
-3. Run Scala tests and verify JAR packaging.
-4. Commit Phase 11 changes.
-5. Push to GitHub.
-6. Verify GitHub Actions on the final commit.
-7. Produce the final NeoLedger project checkpoint.
+1. Save the updated progress checkpoint.
+2. Commit and push the final progress.txt update.
+3. Verify the final repository status.
+4. Produce the final NeoLedger project checkpoint.
 
 Do not create new paid cloud resources without explicit approval.
-
 Do not deploy or modify Azure resources without reviewing the plan and confirming potential costs.
