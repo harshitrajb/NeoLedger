@@ -58,5 +58,5 @@ resource "azurerm_key_vault" "neoledger" {
 resource "azurerm_role_assignment" "adf_key_vault_secrets" {
   scope                = azurerm_key_vault.neoledger.id
   role_definition_name = "Key Vault Secrets User"
-  principal_id         = "48f685b3-c843-4c94-b7e5-92d2892c16a6"
+  principal_id         = azurerm_data_factory.neoledger.identity[0].principal_id
 }
